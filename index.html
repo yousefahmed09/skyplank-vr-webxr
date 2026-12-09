@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyPlank VR</title>
+    <meta
+      name="description"
+      content="WebXR 80th-floor plank-walking experience at sunset with procedural 3D audio, spatial UI, and desktop simulation."
+    />
+    <meta name="theme-color" content="#0b1021" />
+    <meta property="og:title" content="SkyPlank VR" />
+    <meta
+      property="og:description"
+      content="WebXR 80th-floor plank-walking experience at sunset with procedural 3D audio, spatial UI, and desktop simulation."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-CxawTgOM.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three.core-DFk2Jw0S.js">
+    <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-DvF6lAzu.js">
+    <link rel="modulepreload" crossorigin href="./assets/HandPoses-CXpi8GR5.js">
+    <link rel="modulepreload" crossorigin href="./assets/ThreeDisposal-CrgaL_Ka.js">
+    <link rel="modulepreload" crossorigin href="./assets/PanelMaterialFactory-DL7YHJoC.js">
+    <link rel="modulepreload" crossorigin href="./assets/ReticleConstants-Bvj3MZaP.js">
+    <link rel="modulepreload" crossorigin href="./assets/three.module-Dhj3mbPM.js">
+    <link rel="modulepreload" crossorigin href="./assets/Pass-C6E8PtXr.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
+    <link rel="modulepreload" crossorigin href="./assets/ModelLoader-C8AfhWpk.js">
+    <link rel="modulepreload" crossorigin href="./assets/UITextInput-BVEzjPIq.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CwL2eIJ8.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('./sw.js', {scope: './'})
+            .catch((err) => {
+              console.warn('Service worker registration failed:', err);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

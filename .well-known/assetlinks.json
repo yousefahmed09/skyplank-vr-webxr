@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aruonex.skyplankvr",
+      "sha256_cert_fingerprints": [
+        "8C:D0:94:C1:5B:92:61:CB:2F:27:B1:8C:64:BA:45:4A:2E:E1:46:B6:49:02:99:09:4F:77:55:BE:EE:F2:64:2E"
+      ]
+    }
+  }
+]

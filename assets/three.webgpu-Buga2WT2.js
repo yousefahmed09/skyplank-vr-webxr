@@ -1,0 +1,1 @@
+import"./three.core-DFk2Jw0S.js";export{_t as MeshBasicNodeMaterial,pr as WebGPURenderer}from"./three.webgpu-CA7EdzAP.js";

@@ -1,0 +1,1 @@
+export{x as setWebGPUUIMaterialLoader}from"./PanelMaterialFactory-DL7YHJoC.js";

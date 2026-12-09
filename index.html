@@ -19,7 +19,7 @@
     <link rel="manifest" href="./manifest.json" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-CxawTgOM.js"></script>
+    <script type="module" crossorigin src="./assets/index-BOnfwbWK.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three.core-DFk2Jw0S.js">
     <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-DvF6lAzu.js">
     <link rel="modulepreload" crossorigin href="./assets/HandPoses-CXpi8GR5.js">
@@ -31,10 +31,76 @@
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
     <link rel="modulepreload" crossorigin href="./assets/ModelLoader-C8AfhWpk.js">
     <link rel="modulepreload" crossorigin href="./assets/UITextInput-BVEzjPIq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CwL2eIJ8.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-71xmdElH.css">
   </head>
   <body>
     <div id="root"></div>
+
+    <div id="skyplank-launch" class="skyplank-launch" role="dialog" aria-label="SkyPlank VR Launcher">
+      <div class="skyplank-launch-card">
+        <div class="skyplank-launch-badge">META QUEST 3 · WEBXR</div>
+        <h1>SkyPlank VR</h1>
+        <p class="skyplank-launch-sub">
+          Step out of an 80th-floor elevator onto a weathered sunset plank in standalone WebXR.
+        </p>
+
+        <div class="skyplank-mode-section">
+          <div class="skyplank-mode-label">SELECT EXPERIENCE MODE</div>
+          <div id="skyplank-mode-row" class="skyplank-mode-row" role="radiogroup" aria-label="Experience Mode">
+            <button type="button" class="skyplank-mode-pill active" data-mode="normal">Normal (80F)</button>
+            <button type="button" class="skyplank-mode-pill" data-mode="party">Party (Prank)</button>
+            <button type="button" class="skyplank-mode-pill" data-mode="zen">Zen (Clouds)</button>
+          </div>
+          <div id="skyplank-mode-desc" class="skyplank-mode-desc">
+            80th-floor sunset rooftop with adaptive fear, wind gusts, and spatial audio.
+          </div>
+        </div>
+
+        <div class="skyplank-launch-actions">
+          <button id="skyplank-enter-vr" type="button" class="XRButton" disabled>LOADING...</button>
+          <button id="skyplank-enter-sim" type="button" class="skyplank-sim-btn" disabled>
+            Enter 2D / Desktop Simulator
+          </button>
+        </div>
+
+        <div id="skyplank-launch-status" class="skyplank-launch-status" role="status" aria-live="polite">
+          <div class="skyplank-status-row">
+            <span class="skyplank-status-dot" id="skyplank-status-dot"></span>
+            <span id="skyplank-status-headline">Loading SkyPlank VR modules...</span>
+          </div>
+          <div id="skyplank-status-meta" class="skyplank-status-meta">
+            Checking WebGL2 &amp; WebXR runtime...
+          </div>
+          <div id="skyplank-launch-error" class="skyplank-launch-error hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        function showBootError(label, detail) {
+          var errBox = document.getElementById('skyplank-launch-error');
+          var headline = document.getElementById('skyplank-status-headline');
+          var dot = document.getElementById('skyplank-status-dot');
+          if (headline) headline.textContent = label;
+          if (dot) dot.className = 'skyplank-status-dot error';
+          if (errBox) {
+            errBox.textContent = label + ': ' + detail;
+            errBox.classList.remove('hidden');
+          }
+        }
+        window.addEventListener('error', function (ev) {
+          var msg = (ev && (ev.message || (ev.error && ev.error.message))) || 'Unknown runtime error';
+          showBootError('JS Runtime Error', msg);
+        });
+        window.addEventListener('unhandledrejection', function (ev) {
+          var reason = ev && ev.reason;
+          var msg = reason instanceof Error ? reason.message : String(reason || 'Unhandled promise rejection');
+          showBootError('Async Error', msg);
+        });
+      })();
+    </script>
+
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'skyplank-vr-v2';
+const CACHE_NAME = 'skyplank-vr-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
